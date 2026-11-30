@@ -386,7 +386,7 @@ def hub(names):
 
 def main():
     names = [t for t, _ in TOWNS]
-    urls = [f'{SITE}/', f'{SITE}/plan.html', f'{SITE}/new-years-eve/']
+    urls = [f'{SITE}/', f'{SITE}/new-years-eve/']  # plan.html is noindex (personal plan), so it stays out of the sitemap
     hdoc = hub(names)
     assert '—' not in hdoc
     os.makedirs(f'{REPO}/new-years-eve', exist_ok=True)
