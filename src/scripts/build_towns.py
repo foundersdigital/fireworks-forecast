@@ -87,7 +87,7 @@ def signup_script(signup_js):
   function track(n){{ try{{ if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({{path:n, title:n, event:true}}); }}catch(x){{}} }}
   document.addEventListener('click', function(ev){{ var a = ev.target.closest && ev.target.closest('[data-track]'); if (a) track(a.getAttribute('data-track')); }});
   var f = document.getElementById('tsf'), em = document.getElementById('tEmail'), pc = document.getElementById('tPc'), er = document.getElementById('tErr'), b = document.getElementById('tBtn'), started = false;
-  em.addEventListener('focus', function(){{ if (!started){{ started = true; track('signup-start/' + C.kind); }} }});
+  em.addEventListener('input', function(e){{ if (!started && e.isTrusted && !navigator.webdriver){{ started = true; track('signup-start/' + C.kind); }} }});
   function fail(m){{ er.textContent = m; er.hidden = false; b.disabled = false; b.textContent = 'Join the list'; }}
   f.addEventListener('submit', function(ev){{
     ev.preventDefault();

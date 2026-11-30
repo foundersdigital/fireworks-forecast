@@ -657,7 +657,7 @@ let seenNoSearch=false;
 try{ new IntersectionObserver(es=>{ es.forEach(en=>{ secVisible=en.isIntersecting; const searched = $('#results').style.display==='block'; if (secVisible && searched && !seenSent){ seenSent=true; track('signup-seen'); } if (secVisible && !searched && !seenNoSearch){ seenNoSearch=true; track('signup-seen/nosearch'); } setSticky(!secVisible && (searched || en.boundingClientRect.top < 0)); }); }, {threshold:0.25}).observe($('#signupSec')); }catch(e){}
 $('#heroJoinLink').addEventListener('click', ()=>{ track('cta/hero'); setTimeout(()=>{ try{ $('#sEmail').focus({preventScroll:true}); }catch(e){} }, 600); });
 try{ if (signed()) document.body.classList.add('signed'); }catch(e){}
-$('#sEmail').addEventListener('focus', ()=>{ if(!startSent){ startSent=true; track('signup-start'); } });
+$('#sEmail').addEventListener('input', (e)=>{ if(!startSent && e.isTrusted && !navigator.webdriver){ startSent=true; track('signup-start'); } }); // count only real typing (link checkers focus fields)
 $('#stickyBtn').addEventListener('click', ()=>{ track('cta/sticky'); $('#signupSec').scrollIntoView({behavior:'smooth', block:'start'}); setTimeout(()=>{ try{ $('#sEmail').focus({preventScroll:true}); }catch(e){} }, 600); });
 function source(){
   try{ const q = new URLSearchParams(location.search); return q.get('src') || q.get('utm_source') || document.referrer.replace(/^https?:\/\/([^/]+).*/,'$1') || 'direct'; }catch(e){ return 'direct'; }
